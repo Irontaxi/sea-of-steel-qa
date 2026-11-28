@@ -1,4 +1,6 @@
-# Sea of Steel current player guide
+# Sea of Steel player guide archive
+
+For the current build, see [Full Steam Testing 26994909](testing-26994909.md). The guide below covers 26869374.
 
 Updated November 23, 2026 for **2026.11.23.1-mainqa**, verified live in Full **Testing** (**26869374**). The source cut is **CL3266**: transport gameplay compiled in CL3265 plus content-only retirement of six unused prototype definitions. Shared models, textures, materials and weapon artwork remain. Full public Default stays **26471403**; Demo stays **26835965** and remains suspended from further builds/testing. These instructions target Full Testing.
 
