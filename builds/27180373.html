@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea of Steel QA · 27180373</title>
+<style>
+:root{color-scheme:dark}body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:56rem;background:#172630;color:#eef4f6}h1{color:#e1c798}ul{list-style:none;padding:0}li{display:flex;gap:.8rem;align-items:center;background:#243943;padding:.7rem;margin:.35rem 0}li span{flex:1}button{font:inherit;color:inherit;background:#344d59;border:1px solid #66808d;padding:.35rem .65rem;cursor:pointer}button[aria-pressed=true][data-result="✓"]{background:#20674d}button[aria-pressed=true][data-result="✕"]{background:#873a39}p{color:#c6d5da}textarea{max-width:100%}@media(max-width:520px){li{gap:.35rem}}
+
+a {color:#e1c798} textarea {display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem} [hidden] {display:none!important}
+button[aria-pressed=true][data-result="✓"] {background:#20674d}
+button[aria-pressed=true][data-result="✕"] {background:#873a39}
+</style>
+<nav><a href="../">Latest checklist</a> · <a href="../archive.html">Archive</a> · <a href="https://github.com/Irontaxi/sea-of-steel-qa/issues?q=is%3Aissue+QA+sort%3Aupdated-desc">Submissions</a></nav>
+<h1>Sea of Steel QA</h1>
+<p id="build" data-build="27180373">Steam testing 27180373 · Version 2026.12.06.1-harborqa</p>
+<p>Full Steam Testing · Perforce CL 3332 · depot manifest 3010654828040074511. Seven native checks and packaged menu and Prologue startup passed. Visual and paired Steam checks remain open. Use this exact build on both PCs.</p>
+<p>Prior reports and broader regression coverage are on the <a href="27001027.html">previous checklist</a>.</p>
+<h2>Prologue</h2>
+<ul>
+<li data-id="prologue-opening"><span>Open Tutorials → Prologue. Check the opening frigate, commander highlight and resume cue. Land all four squads, capture the bunker and verify that exactly two AA escorts arrive.</span><button data-result="✓" aria-label="Pass prologue-opening" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail prologue-opening" aria-pressed="false">✕</button></li>
+<li data-id="prologue-harbor"><span>Reconnoiter the rebuilt harbor. Check the dock layout, buildings and the two standard Japanese submarines. Confirm the subs leave on separate routes and the two guarding destroyers are present.</span><button data-result="✓" aria-label="Pass prologue-harbor" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail prologue-harbor" aria-pressed="false">✕</button></li>
+<li data-id="prologue-tower"><span>Find the optional radio tower on the ridge above the harbor. Reach and capture it with infantry. Play through without capturing it and confirm the main objective still advances.</span><button data-result="✓" aria-label="Pass prologue-tower" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail prologue-tower" aria-pressed="false">✕</button></li>
+<li data-id="prologue-recruit"><span>Capture and repair the airfield. Confirm the 500-resource award, Recon-only recruitment and the Aviation highlight. After successful Recon, confirm the roster changes to Fighter and Strike.</span><button data-result="✓" aria-label="Pass prologue-recruit" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail prologue-recruit" aria-pressed="false">✕</button></li>
+<li data-id="prologue-egress"><span>Sink both submarines with normal play and move a friendly destroyer into the exit. Verify the 1,000-resource reward once. In a second run, allow either submarine to escape and verify the exit remains locked.</span><button data-result="✓" aria-label="Pass prologue-egress" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail prologue-egress" aria-pressed="false">✕</button></li>
+</ul>
+<h2>Tutorials</h2>
+<ul>
+<li data-id="tutorial-existing"><span>Open all ten existing Tutorials menu entries. At normal and compact HUD scale, verify commander text and relevant controls highlight and “Space or Pause button to continue” fits where it appears. Test Space and the Pause button.</span><button data-result="✓" aria-label="Pass tutorial-existing" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail tutorial-existing" aria-pressed="false">✕</button></li>
+<li data-id="tutorial-depth"><span>Open Dive and surface a submarine. Use the depth control to reach Deep, then return to Surfaced. Confirm progress tracks the actual depth and completes once.</span><button data-result="✓" aria-label="Pass tutorial-depth" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail tutorial-depth" aria-pressed="false">✕</button></li>
+<li data-id="tutorial-exposed"><span>Complete the newly exposed Withdrawal, Reconnaissance and Minelaying entries through their normal controls.</span><button data-result="✓" aria-label="Pass tutorial-exposed" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail tutorial-exposed" aria-pressed="false">✕</button></li>
+</ul>
+<h2>Art and effects</h2>
+<ul>
+<li data-id="art-shared"><span>Check representative aircraft, deck and hull materials in daylight and close view. Look for missing or incorrect roughness, metallic response or shading after the shared-texture remap.</span><button data-result="✓" aria-label="Pass art-shared" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail art-shared" aria-pressed="false">✕</button></li>
+<li data-id="art-minisub"><span>Check the HA-19 preview asset at gameplay scale for silhouette, markings and texture. In Prologue, confirm the mission targets are standard Japanese submarines.</span><button data-result="✓" aria-label="Pass art-minisub" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail art-minisub" aria-pressed="false">✕</button></li>
+<li data-id="fx-hit"><span>Compare the shell-impact explosion and scorch mark on a common visible hull hit as host and guest. Try a close broadside and a miss.</span><button data-result="✓" aria-label="Pass fx-hit" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail fx-hit" aria-pressed="false">✕</button></li>
+<li data-id="fx-torpedo"><span>Launch a torpedo on matching host and guest builds. Compare the bubble trail while it is travelling, at impact and when the torpedo leaves visibility.</span><button data-result="✓" aria-label="Pass fx-torpedo" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail fx-torpedo" aria-pressed="false">✕</button></li>
+<li data-id="fx-flak"><span>Run ship and land AA and check for shockwave and refraction artifacts. Check the original ship wake during straight travel, turns and stops.</span><button data-result="✓" aria-label="Pass fx-flak" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail fx-flak" aria-pressed="false">✕</button></li>
+<li data-id="coop-mounts"><span>Compare transport weapon motion and ship turret yaw and elevation while both ships turn. Recheck guest motion and aiming after rejoin.</span><button data-result="✓" aria-label="Pass coop-mounts" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail coop-mounts" aria-pressed="false">✕</button></li>
+<li data-id="coop-voice"><span>With both players on the same build, swap host and guest and compare Push to Talk and open mic in both directions. Record any playback of your own mic separately.</span><button data-result="✓" aria-label="Pass coop-voice" aria-pressed="false">✓</button><button data-result="✕" aria-label="Fail coop-voice" aria-pressed="false">✕</button></li>
+</ul>
+<label for="notes">Notes for QA</label>
+<textarea id="notes" rows="4" placeholder="What happened? Include the seed and steps if relevant."></textarea>
+<p>Submissions are public on GitHub. Edit your existing issue to report a retest of this build.</p>
+<button id="submit" type="button">Submit to GitHub</button>
+<button id="copy" type="button">Copy results</button>
+<p id="status" role="status"></p>
+<textarea id="results" hidden readonly rows="12" aria-label="Results to copy"></textarea>
+<script src="../checklist.js" defer></script>
+</html>
