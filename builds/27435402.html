@@ -14,14 +14,47 @@ a {color:#e1c798} textarea {display:block;width:100%;box-sizing:border-box;margi
 [hidden] {display:none!important}
 button[aria-pressed=true][data-result="✓"] {background:#20674d}
 button[aria-pressed=true][data-result="✕"] {background:#873a39}
+#setup{padding:1rem;background:#203540;overflow-wrap:anywhere}#setup h2{color:#e1c798;margin-top:0}#setup li{display:list-item;line-height:1.5;padding:.4rem;background:none}#setup ol{padding-left:1.35rem}#launch-options{display:block;padding:.85rem;background:#101f28;margin-bottom:.65rem;user-select:all}#copy-feedback{color:#95ebcf}
 </style>
 <nav><a href="../">Latest checklist</a> · <a href="../archive.html">Archive</a></nav>
 <h1>Sea of Steel QA</h1>
 <p id="build" data-build="27435402">Steam testing 27435402 · Version 2026.12.16.1-laptopqa</p>
 <p>Full · beta testing · App 5571150 · Depot 5571151 · manifest 6456639431548888790 · Main CL 3498.</p>
-<p><a href="#laptop">Start with QA-116 · Laptop co-op and voice</a> &nbsp;·&nbsp; 57 checks</p>
+<p><a href="#setup">Launch options and test plan</a> · <a href="#laptop">Mark QA-116 · Laptop co-op and voice</a> &nbsp;·&nbsp; 57 checks</p>
 <p>Use two Steam accounts on Full Testing. Confirm both PCs show build 27435402 before joining. Have the desktop host and hand a group to the laptop. Keep the invite code private.</p>
-<p>Time the terrain preview and the moment controls unlock separately. Speak in both directions while moving ships, then reconnect and repeat. After a checkpoint reload, hand the ships back to the guest.</p>
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">Laptop co-op · Before launching on both PCs</h2>
+<p>In Steam → Library → Sea of Steel → Properties → General → Launch Options, append this line on both machines. Keep existing options and restore them after testing. If you already use <code>-ExecCmds</code>, add the snapshot command to its comma-separated list.</p>
+<code id="launch-options">-SeaCoopVoiceTrace -ExecCmds="Sea.Coop.SnapshotTrace 1"</code>
+<button type="button" id="copy-launch">Copy launch options</button> <small id="copy-feedback" role="status"></small>
+<p>Use headphones and keep the game focused. Start a fresh test battle. Note the time of any dropout, who heard it and what the fleet was doing.</p>
+<ol>
+<li><b>QA-116 · Join and control.</b> Desktop hosts. Time the laptop from joining to seeing terrain, the correct starting view, and the first usable order separately. Check lighting, fog and reports. Assign four ships. Preview and replace an order while paused, resume and verify ranks and physical arrival on both PCs.</li>
+<li><b>QA-116 · Speech.</b> Count continuously for 20 seconds each way, then speak together. Repeat at idle, during a fleet turn and after reconnect. Use open mic or hold F4 in push-to-talk mode. Note missing syllables, delay, clicks or silence. Compare in-game voice alone first.</li>
+<li><b>QA-118 · Fleet load.</b> Record actual ship count. Compare loose and tight crossings at 1×, 2×, 4× and 8× where allowed. Record the rate actually maintained, freezes, voice quality and how long the guest waits to see a replacement order.</li>
+<li><b>QA-117 · Restore.</b> Save in a new slot as twelve ships round a bend. Reload and reassign ships. Confirm every hull reaches its station. Separately disconnect the guest mid-order and rejoin. Verify controls, pending orders, fog and speech recover.</li>
+<li><b>Repeat with laptop hosting.</b> Repeat join and voice under load. If speech breaks up, repeat the same turn muted to check whether the visual stall persists. Save each PC’s log before relaunch.</li>
+</ol>
+<p>Before relaunching, save both logs from <code>%LOCALAPPDATA%\SeaBattle\Saved\Logs</code> or the game's <code>SeaBattle\Saved\Logs</code> folder. Check host <code>netSpeed</code> for 400000 B/s. Record missing data as unverified. Keep invite codes and account details out of public reports.</p>
+<a href="#laptop">Record results for QA-116, QA-117 and QA-118 ↓</a>
+</section>
+<script>
+document.getElementById('copy-launch').onclick = async () => {
+  const options = document.getElementById('launch-options');
+  const feedback = document.getElementById('copy-feedback');
+  try {
+    await navigator.clipboard.writeText(options.textContent);
+    feedback.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(options);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = 'Press Ctrl+C to copy the selected options.';
+  }
+};
+</script>
 <p>Quote the QA number with scenario, seed, host or guest role, resolution and steps. Attach a screenshot or log for failures when available.</p>
 <ul>
 <li data-id="qa-11"><span><strong>QA-11 · Opening controls.</strong> Check a normal authored encounter, curated Prologue and the opted-in Naval Head-to-Head lab. Verify their standard rosters and entry paths. Repeat a generated start with cramped water and record a clear retry reason if no legal pair of placements is available.</span>
