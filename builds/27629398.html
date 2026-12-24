@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea of Steel QA · 27629398</title>
+<style>
+:root{color-scheme:dark}body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:56rem;background:#172630;color:#eef4f6}h1{color:#e1c798}ul{list-style:none;padding:0}li{display:flex;gap:.8rem;align-items:center;background:#243943;padding:.7rem;margin:.35rem 0}li span{flex:1}button{font:inherit;color:inherit;background:#344d59;border:1px solid #66808d;padding:.35rem .65rem;cursor:pointer}button[aria-pressed=true][data-result="✓"]{background:#20674d}button[aria-pressed=true][data-result="✕"]{background:#873a39}p{color:#c6d5da}@media(max-width:520px){li{gap:.35rem}}
+
+a {color:#e1c798} textarea {display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem} [hidden] {display:none!important}
+button[aria-pressed=true][data-result="✓"] {background:#20674d}
+button[aria-pressed=true][data-result="✕"] {background:#873a39}
+
+a {color:#e1c798} textarea {display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}
+[hidden] {display:none!important}
+button[aria-pressed=true][data-result="✓"] {background:#20674d}
+button[aria-pressed=true][data-result="✕"] {background:#873a39}
+#setup{padding:1rem;background:#203540;overflow-wrap:anywhere}#setup h2{color:#e1c798;margin-top:0}#setup li{display:list-item;line-height:1.5;padding:.4rem;background:none}#setup ol{padding-left:1.35rem}#launch-options{display:block;padding:.85rem;background:#101f28;margin-bottom:.65rem;user-select:all}#copy-feedback{color:#95ebcf}
+</style>
+<nav><a href="../">Latest checklist</a> · <a href="../archive.html">Archive</a></nav>
+<h1>Sea of Steel QA</h1>
+<p id="build" data-build="27629398">Steam testing 27629398 · Version 2026.12.23.2-careerqa</p>
+<p>Full · beta testing · App 5571150 · Depot 5571151 · manifest 4684602930035341810 · Main CL 3616.</p>
+<p><a href="#ports">Port seeds</a> · <a href="#setup">Launch options and test plan</a> · <a href="#laptop">Mark QA-116 · Laptop co-op and voice</a> &nbsp;·&nbsp; 143 checks</p>
+<p>Use two Steam accounts on Full Testing. Confirm both PCs show build 27629398 before joining. Have the desktop host and hand a group to the laptop. Keep the invite code private.</p>
+<p>Career portraits and cards, smoke screens, landing craft, patrols, docking and audio. Restart both games after updating. Confirm the host can reach deployment before joining.</p>
+<section id="ports" aria-labelledby="ports-title">
+<h2 id="ports-title">Port tests · Coral Sea</h2>
+<p>Choose Scenarios → Coral Sea, United States vs Japan, Standard strength, Midday, 60 minutes and 5,000 points. Turn off “Vary routes, starts and enemy roster”. Set Enemy fleets and patrols to Required and the other five objectives to Not included. Enter the seed and generate a new scenario. One destroyer was used to verify spawning. Bring a stronger fleet for combat.</p>
+<p><strong>1961 · Repair port · B5</strong> — The entrance and approach are both in B5. Select a damaged ship or one short on fuel or ammunition. Right-click the service marker. Expect a closed gate during service and a stern-first exit.</p>
+<p><strong>1943 · CrossQuay · E7</strong> — Look in E6 for the marked alongside berth and approach. The pier uses the remaining repair-ship allowance. Both ports refill fuel and naval ammunition.</p>
+<p>Secure the two coastal guns and clear hostile ships within 150 m of the approach. Watch for a frigate and destroyer. Select one eligible ship to see the marker. See QA-153 through QA-162.</p>
+</section>
+
+
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">Laptop co-op · Before launching on both PCs</h2>
+<p>In Steam → Library → Sea of Steel → Properties → General → Launch Options, append this line on both machines. Keep existing options and restore them after testing. If you already use <code>-ExecCmds</code>, add the snapshot command to its comma-separated list.</p>
+<code id="launch-options">-SeaCoopVoiceTrace -ExecCmds="Sea.Coop.SnapshotTrace 1"</code>
+<button type="button" id="copy-launch">Copy launch options</button> <small id="copy-feedback" role="status"></small>
+<p>Use headphones and keep the game focused. Start a fresh test battle. Note the time of any dropout, who heard it and what the fleet was doing.</p>
+<ol>
+<li><b>QA-116 · Join and control.</b> Desktop hosts. Time the laptop from joining to seeing terrain, the correct starting view, and the first usable order separately. Check lighting, fog and reports. Assign four ships. Preview and replace an order while paused, resume and verify ranks and physical arrival on both PCs.</li>
+<li><b>QA-116 · Speech.</b> Count continuously for 20 seconds each way, then speak together. Repeat at idle, during a fleet turn and after reconnect. Use open mic or hold F4 in push-to-talk mode. Note missing syllables, delay, clicks or silence. Compare in-game voice alone first.</li>
+<li><b>QA-118 · Fleet load.</b> Record actual ship count. Compare loose and tight crossings at 1×, 2×, 4× and 8× where allowed. Record the rate actually maintained, freezes, voice quality and how long the guest waits to see a replacement order.</li>
+<li><b>QA-117 · Restore.</b> Save in a new slot as twelve ships round a bend. Reload and reassign ships. Confirm every hull reaches its station. Separately disconnect the guest mid-order and rejoin. Verify controls, pending orders, fog and speech recover.</li>
+<li><b>Repeat with laptop hosting.</b> Repeat join and voice under load. If speech breaks up, repeat the same turn muted to check whether the visual stall persists. Save each PC’s log before relaunch.</li>
+</ol>
+<p>Before relaunching, save both logs from <code>%LOCALAPPDATA%\SeaBattle\Saved\Logs</code> or the game's <code>SeaBattle\Saved\Logs</code> folder. Check host <code>netSpeed</code> for 400000 B/s. Record missing data as unverified. Keep invite codes and account details out of public reports.</p>
+<a href="#laptop">Record results for QA-116, QA-117 and QA-118 ↓</a>
+</section>
+<script>
+document.getElementById('copy-launch').onclick = async () => {
+  const options = document.getElementById('launch-options');
+  const feedback = document.getElementById('copy-feedback');
+  try {
+    await navigator.clipboard.writeText(options.textContent);
+    feedback.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(options);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = 'Press Ctrl+C to copy the selected options.';
+  }
+};
+</script>
+<p>Quote the QA number with scenario, seed, host or guest role, resolution and steps. Attach a screenshot or log for failures when available.</p>
+<ul>
+<li data-id="qa-21"><span><strong>QA-21 · Submarine breakoff and regroup.</strong> Test standard Japanese boats and a mixed HA-19 pair. After nearby hostile depth contact, verify the lead dives, holds fire and regroups, then spends one torpedo only after fresh own-sensor contact. Save during breakoff and confirm the restored route and state.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-21" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-21" aria-pressed="false">✕</button></li>
+<li data-id="qa-22"><span><strong>QA-22 · Optional small patrol disengagement.</strong> In generated Open Ocean seed 1942, deploy through normal Fleet Builder and ingress, then find an optional small patrol. Check equal-strength contact, stronger observed contact, heavy-damage extraction and blocked-edge controls. The main fleet objective stays active and a temporary retreat grants no credit. Check Hold Fire across Save Battle and reload.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-22" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-22" aria-pressed="false">✕</button></li>
+<li data-id="qa-23"><span><strong>QA-23 · Convoy blind control.</strong> Use an existing Island Convoy scenario or compatible save with active cargo. Stay outside sensor range. Check direct travel and one exit credit per surviving cargo hull. Leave unmarked if no such scenario is available.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-23" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-23" aria-pressed="false">✕</button></li>
+<li data-id="qa-24"><span><strong>QA-24 · Convoy attack approach.</strong> Replay the QA-23 scenario. Approach from ahead within detection range. Watch cargo detour, escorts screen and then regain station. Check the original exit objective and no duplicate or sunk-hull credit. Compare an astern approach for direct travel.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-24" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-24" aria-pressed="false">✕</button></li>
+<li data-id="qa-25"><span><strong>QA-25 · Q499 promotion and Stats.</strong> Start a fresh Career, finish an eligible mission, and reach 100 XP. Verify Lieutenant, one card slot, and Damage Control Team automatically earned. Equip and unequip in Stats, then cold restart and verify exact XP, card ownership and equipped state. Check below the threshold if using a near-promotion test profile. Existing local evidence used scripted settlement.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-25" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-25" aria-pressed="false">✕</button></li>
+<li data-id="qa-32"><span><strong>QA-32 · Rank, budget and berth gates.</strong> Check locked catalogue rows and stated rank requirements, the 374/375 XP Cruiser purchase boundary in a suitable test Career, and affordable, unaffordable and full-berth cases. Sector deployment points and temporary hull resources are separate limits. Try to increase a mission-only selection past available resources and report whether UI prevents it and explains the blocker. Also verify a legal affordable roster deploys. Record any mismatch between selection and Deploy as an issue.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-32" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-32" aria-pressed="false">✕</button></li>
+<li data-id="qa-39"><span><strong>QA-39 · Guided Prologue.</strong> Start via Tutorials. Follow the standard harbor, optional tower and objectives. Both objective subs remain the authored Type B1. Check the southeast destroyer exit and larger event rings in Command and Tactical. Egress should complete only after both subs sink, with a one-time reward. Check approach just outside and inside the trigger ring.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-39" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-39" aria-pressed="false">✕</button></li>
+<li data-id="qa-47"><span><strong>QA-47 · Ammo-truck control trio.</strong> Reserve ammo on a stocked truck and verify the guest order and authoritative cargo readback. Destroy loaded, empty and ordinary trucks. Only loaded gets one enhanced burst per present peer, one area-damage event and outward palm sway then recovery. Compare normal debris and lingering wreck. For an authenticated pair, host save/reload with a partial cargo count and rejoin, then destroy and rejoin again to check no FX replay or repeated damage.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-47" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-47" aria-pressed="false">✕</button></li>
+<li data-id="qa-50"><span><strong>QA-50 · Turret fire control.</strong> On an articulated destroyer, turn while tracking a target. Verify each barrel&#x27;s yaw and elevation match in host/client before it fires. Test mixed ready mounts and a loaded but obstructed mount with no ammo debit during the obstruction. Also check tactical and normal targeting, area fire, bombardment, mines and defensive transport mounts.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-50" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-50" aria-pressed="false">✕</button></li>
+<li data-id="qa-52"><span><strong>QA-52 · Conventional depth charges.</strong> Compare shallow and deep runs. Check small surface foam and the submerged effect at the stored depth on both peers. Do an intentional miss and a hit. Save a battle with a charge still descending and verify its detonation resolves once after resume. Confirm normal mines remain distinct and repeatedly firing does not hitch. Use QA-78 for the distinct U.S. Hedgehog action.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-52" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-52" aria-pressed="false">✕</button></li>
+<li data-id="qa-53"><span><strong>QA-53 · Submarines and HA-19.</strong> Run ordinary move, dive, surface and battery/ammo checks. With the supported local `-SeaHA19Review` flag, verify Japanese Fleet Builder selection, distinct visuals and normal ingress. Save while submerged and compare identity, depth and battery after cold reload. Assign to guest and check movement, depth changes and fresh rejoin. Compare the two unchanged Prologue objective submarines.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-53" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-53" aria-pressed="false">✕</button></li>
+<li data-id="qa-55"><span><strong>QA-55 · Defender regression.</strong> Run the opt-in Q103/Q104 defender case under normal fog. Check stale contact does not reveal private bot status, and defender contact/response timing and return are believable. Compare exact contacts where available. Use the separate submarine regroup and patrol checks for those features.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-55" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-55" aria-pressed="false">✕</button></li>
+<li data-id="qa-78"><span><strong>QA-78 · Hedgehog.</strong> In Full, use the U.S. minesweeper against a valid submarine contact. Verify forward launch, separate stock and reload, and no replay on rejoin. Check Japanese minesweeping and the conventional depth-charge control.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-78" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-78" aria-pressed="false">✕</button></li>
+<li data-id="qa-86"><span><strong>QA-86 · Rare airborne breakup.</strong> Compare a normal combat loss with a rare breakup. Verify the breakup starts at the aircraft pose, inventory is charged once, no surface reaction occurs at the airborne event, and a fresh partner sees no old cue on rejoin.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-86" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-86" aria-pressed="false">✕</button></li>
+<li data-id="qa-87h"><span><strong>QA-87H · Ammo truck secondary burst.</strong> Destroy a loaded ammo truck with a dive bomb. Check that the existing secondary burst plays once with no duplicate at the same location.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-87H" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-87H" aria-pressed="false">✕</button></li>
+<li data-id="qa-88"><span><strong>QA-88 · Offshore fort gun profiles.</strong> Check fore, aft and casemate guns on Bastion, Breakwater and El Fraile. Verify individual damage, reload, targeting and disabled art.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-88" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-88" aria-pressed="false">✕</button></li>
+<li data-id="qa-88a"><span><strong>QA-88A · Offshore fort checkpoint.</strong> Load an older checkpoint with damaged and operating mounts. Check that each mount retains its health, reload and disabled art.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-88A" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-88A" aria-pressed="false">✕</button></li>
+<li data-id="qa-88b"><span><strong>QA-88B · Offshore fort guest reconnect.</strong> Reconnect a guest and compare each observed mount&#x27;s condition with the host.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-88B" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-88B" aria-pressed="false">✕</button></li>
+<li data-id="qa-89a"><span><strong>QA-89A · HA-19 purchase routes.</strong> Verify HA-19 is a 250-resource Japanese choice in Career purchase, Career Fleet Builder, Scenario Fleet Builder and in-battle reinforcement.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-89A" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-89A" aria-pressed="false">✕</button></li>
+<li data-id="qa-97"><span><strong>QA-97 · Promotion and cards.</strong> Cross a promotion threshold through After Action. Verify next rank, capacity, assigned cards and flagship suspension after reload and guest rejoin.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-97" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-97" aria-pressed="false">✕</button></li>
+<li data-id="qa-98"><span><strong>QA-98 · Infantry posture.</strong> Watch stationary infantry go prone, resume movement and stop again. Compare host and guest.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-98" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-98" aria-pressed="false">✕</button></li>
+<li data-id="qa-99"><span><strong>QA-99 · Convoy escorts.</strong> Protect multiple transports through turns and narrow channels. Check that escorts resume stations and replacement orders work.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-99" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-99" aria-pressed="false">✕</button></li>
+<li data-id="qa-100"><span><strong>QA-100 · Enemy submarine packs.</strong> Check ordinary enemy fleets stay within two packs of two, including reinforcements and reload. Verify Japanese HA-19 purchases remain available.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-100" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-100" aria-pressed="false">✕</button></li>
+<li data-id="qa-106"><span><strong>QA-106 · Formation reform.</strong> Turn a mixed formation around an island, reverse direction and detach three of twelve ships while compressed. Check that the remaining nine continue and each ship arrives. Compare guest preview with actual positions.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-106" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-106" aria-pressed="false">✕</button></li>
+<li data-id="qa-111"><span><strong>QA-111 · Searchlight sweep.</strong> Watch for smooth night sweeps at 1×, 4× and 8×, then pause, resume and reconnect. Check lens and beam alignment.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-111" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-111" aria-pressed="false">✕</button></li>
+<li data-id="qa-115"><span><strong>QA-115 · Japanese aircraft.</strong> Inspect four Zero finishes and three finishes on each of the six other remodelled aircraft. Check propellers, lighting, LOD transitions, Ki-45 special paint and Ki-56 supply flights on both machines.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-115" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-115" aria-pressed="false">✕</button></li>
+<li data-id="qa-116"><span><strong>QA-116 · Laptop co-op and voice.</strong> Use matching Steam builds. Time join and rejoin, confirm the starting view and terrain appear before control unlocks, redirect a handed-off group and speak both ways while moving.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-116" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-116" aria-pressed="false">✕</button></li>
+<li data-id="qa-117"><span><strong>QA-117 · Mid-turn checkpoint.</strong> Save while twelve ships are negotiating a bend. Reload, hand ships back to the guest and confirm the fleet completes its route without stuck ships or lost ranks.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-117" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-117" aria-pressed="false">✕</button></li>
+<li data-id="qa-118"><span><strong>QA-118 · Dense fleet performance.</strong> Compare tight and loose groups moving through crossings at 1×, 2×, 4× and 8×. Record ship count, stalls and guest response.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-118" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-118" aria-pressed="false">✕</button></li>
+<li data-id="qa-116a"><span><strong>QA-116A · Guest aircraft.</strong> Track planes flying past a moving carrier and after rejoin. Report visible stepping or jumping.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-116A" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-116A" aria-pressed="false">✕</button></li>
+<li data-id="qa-116b"><span><strong>QA-116B · Host handoff and roster.</strong> Scroll a full roster at 720p and 1080p. Check that paging clears connection status. Hand off part of a group and then the last ship. Check host shortcuts and badges clear only for transferred ships.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-116B" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-116B" aria-pressed="false">✕</button></li>
+<li data-id="qa-116c"><span><strong>QA-116C · Command acknowledgements.</strong> Issue ship, land and carrier commands on each PC. Only the issuing player should hear the acknowledgement. Repeat after rejoin.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-116C" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-116C" aria-pressed="false">✕</button></li>
+<li data-id="qa-116d"><span><strong>QA-116D · Fighter sweep.</strong> Order a sweep as guest and compare the HUD radius on both machines. Record any missing circle.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-116D" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-116D" aria-pressed="false">✕</button></li>
+<li data-id="qa-119a"><span><strong>QA-119A · Aircraft replacements.</strong> Inspect carrier and airfield aircraft, fallback models and cruiser scouts with floats. Check moving propellers, checkpoint reload and guest rejoin.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-119A" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-119A" aria-pressed="false">✕</button></li>
+<li data-id="qa-119b"><span><strong>QA-119B · Aircraft glazing.</strong> Zoom past the Zero, G4M1, Ki56, B-17E, C-47 and C-60. Check nose and cockpit glass through detail transitions.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-119B" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-119B" aria-pressed="false">✕</button></li>
+<li data-id="qa-120"><span><strong>QA-120 · Map grid.</strong> Toggle F8 in two sectors. Check bare labels such as L12 align with the grid and no sector prefix appears.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-120" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-120" aria-pressed="false">✕</button></li>
+<li data-id="qa-121"><span><strong>QA-121 · Vegetation.</strong> Time Prologue load and guest join. Check trees, clearings and roads on both PCs after rejoin.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-121" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-121" aria-pressed="false">✕</button></li>
+<li data-id="qa-122"><span><strong>QA-122 · Prologue roads.</strong> Compare road junctions and beach ramp placement on host and guest before and after reconnect.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-122" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-122" aria-pressed="false">✕</button></li>
+<li data-id="qa-123"><span><strong>QA-123 · Enemy patrols.</strong> In Coral Sea seed 111 watch a patrol pass through a channel, regroup and move on. Record jams, repeated changes of destination and idle ships.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-123" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-123" aria-pressed="false">✕</button></li>
+<li data-id="qa-124"><span><strong>QA-124 · Iwo Jima.</strong> Open Historical Battles, select Iwo Jima, generate and deploy. Check coastline, airfields and starting positions.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-124" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-124" aria-pressed="false">✕</button></li>
+<li data-id="qa-125"><span><strong>QA-125 · Iwo Jima assault.</strong> Land at Yellow 1, establish a foothold and push inland to both airfields. Check objectives and progress.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-125" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-125" aria-pressed="false">✕</button></li>
+<li data-id="qa-126"><span><strong>QA-126 · Infantry cohesion.</strong> Move around a wall and redirect during landing. Check staggered disembarkation, straggler recovery and the squad marker.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-126" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-126" aria-pressed="false">✕</button></li>
+<li data-id="qa-127"><span><strong>QA-127 · Infantry combat.</strong> Capture an objective under fire. Watch braced firing, return to walking, reload and US M1 clip ejection.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-127" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-127" aria-pressed="false">✕</button></li>
+<li data-id="qa-128"><span><strong>QA-128 · Casualties.</strong> Watch a casualty on a slope. Check ground contact and transitions near two, five and ten battle minutes. Compare a joining guest.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-128" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-128" aria-pressed="false">✕</button></li>
+<li data-id="qa-129"><span><strong>QA-129 · Airfields.</strong> Check two or three larger hangars, runway contact, both end clearances, roads, AA and aircraft parking. Verify the control tower appears and is reachable on Iwo Jima.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-129" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-129" aria-pressed="false">✕</button></li>
+<li data-id="qa-130"><span><strong>QA-130 · Mobile coastal guns.</strong> Use two crew to pack, tow and redeploy a regular battery. Drag its facing. Confirm firing is blocked until deployed and heavy sites stay fixed.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-130" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-130" aria-pressed="false">✕</button></li>
+<li data-id="qa-131"><span><strong>QA-131 · Fleet replacements.</strong> During a sustained fight watch enemy losses and reinforcements. Record replacement timing, duplicate arrivals or an empty reserve.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-131" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-131" aria-pressed="false">✕</button></li>
+<li data-id="qa-132"><span><strong>QA-132 · Airfield counterattack.</strong> Capture an enemy airfield and monitor the response. Record airborne or beach landings, delays, withdrawal and surviving force.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-132" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-132" aria-pressed="false">✕</button></li>
+<li data-id="qa-133"><span><strong>QA-133 · Operational recovery.</strong> If the enemy retakes a damaged airfield, check repairs and fighter launches. Save and reload mid-recovery and compare both peers.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-133" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-133" aria-pressed="false">✕</button></li>
+<li data-id="qa-134"><span><strong>QA-134 · Ship models.</strong> Inspect both fleets in preview and combat at near and far zoom. Check hulls, weapons, shadows and guest appearance.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-134" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-134" aria-pressed="false">✕</button></li>
+<li data-id="qa-135"><span><strong>QA-135 · Bunker Blueprints.</strong> Check dome, turf, round and coastal gun bunkers on fixed and generated maps. Inspect muzzle alignment, firing arcs, capture, damage, recovery, reload and guest appearance.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-135" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-135" aria-pressed="false">✕</button></li>
+<li data-id="qa-136"><span><strong>QA-136 · Ground AA regression.</strong> Check infantry damage to AA, flak scale and the mission outcome after destroying a required runway. These checks also failed on the previous editor.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-136" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-136" aria-pressed="false">✕</button></li>
+<li data-id="qa-137"><span><strong>QA-137 · Automatic carrier screen.</strong> Observe an enemy carrier with two AA Escorts and two frigates. All five should stay grouped. With replacements available, a ship with working AA should outrank one with disabled weapons.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-137" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-137" aria-pressed="false">✕</button></li>
+<li data-id="qa-138"><span><strong>QA-138 · Directional cover.</strong> Reverse the threat bearing. Check that close escorts reposition to cover the threatened side and maintain room to turn.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-138" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-138" aria-pressed="false">✕</button></li>
+<li data-id="qa-139"><span><strong>QA-139 · Lagoon recovery.</strong> Load the F6 traffic jam. Watch the carrier and surface groups clear the coast. Check that no enemy group exceeds 12 ships.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-139" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-139" aria-pressed="false">✕</button></li>
+<li data-id="qa-140"><span><strong>QA-140 · Patrol decisions.</strong> Watch a search patrol arrive, observe for ten seconds and sail on. A picket or carrier screen may stay on station. Check a minor contact draws a local response and the patrol resumes after contact fades.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-140" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-140" aria-pressed="false">✕</button></li>
+<li data-id="qa-141"><span><strong>QA-141 · Withdrawal.</strong> Follow damaged ships and a lone patrol to the map edge. Check that ships with propulsion leave their retreat points and do not stall in traffic.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-141" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-141" aria-pressed="false">✕</button></li>
+<li data-id="qa-142"><span><strong>QA-142 · Base recapture.</strong> Take an enemy airfield. Watch for available recon, a funded response, landing craft leaving after unloading and surviving troops holding the recovered field.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-142" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-142" aria-pressed="false">✕</button></li>
+<li data-id="qa-143"><span><strong>QA-143 · Passive income.</strong> Compare the Reinforcements rate and balance before and after a minute. Check the yellow payout flash, base income of 25 and 25 per eligible held site. Check capture and loss change the rate.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-143" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-143" aria-pressed="false">✕</button></li>
+<li data-id="qa-144"><span><strong>QA-144 · Repair speed.</strong> Time ship damage control, repair support, bunker servicing and airfield recovery. Compare equivalent damage with the prior build. Timed repairs should run 50% faster.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-144" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-144" aria-pressed="false">✕</button></li>
+<li data-id="qa-145"><span><strong>QA-145 · Anti-aircraft fire.</strong> Fly comparable raids over land and ship AA. Check the increased 15% lethality across repeated passes. Fighter combat should feel unchanged.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-145" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-145" aria-pressed="false">✕</button></li>
+<li data-id="qa-146"><span><strong>QA-146 · Shell hits.</strong> Inspect light and heavy hits at different heights on hulls, towers and turrets. Marks should vary in size and follow rotating parts.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-146" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-146" aria-pressed="false">✕</button></li>
+<li data-id="qa-147"><span><strong>QA-147 · Vehicle windows.</strong> Inspect US and Japanese amphibious trucks from both sides. Check for missing windshield panes.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-147" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-147" aria-pressed="false">✕</button></li>
+<li data-id="qa-148"><span><strong>QA-148 · Bunker wrecks.</strong> Destroy, save, reload and capture each bunker. One wreck should remain until repair. Verify one, two and three MG mounts on Turf, Dome and Round, plus the coastal gun. Fire and destroy again.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-148" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-148" aria-pressed="false">✕</button></li>
+<li data-id="qa-149"><span><strong>QA-149 · Guest recovery.</strong> Rejoin with a destroyed bunker and an active carrier screen. Verify one wreck, restored weapons after repair and matching escort positions on both machines.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-149" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-149" aria-pressed="false">✕</button></li>
+<li data-id="qa-150"><span><strong>QA-150 · Community link.</strong> Open Join our Discord on the first menu. Check that the Sea of Steel invite opens and the game remains usable.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-150" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-150" aria-pressed="false">✕</button></li>
+<li data-id="qa-151"><span><strong>QA-151 · Enemy resource planning.</strong> Watch an enemy airfield response while its fleet needs replacements. Check that purchases respect the naval reserve and income is credited once per minute.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-151" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-151" aria-pressed="false">✕</button></li>
+<li data-id="qa-152"><span><strong>QA-152 · Fleet movement recovery.</strong> Follow a stalled patrol and an empty landing craft on Coral Sea seeds 111 and 112. Check for renewed movement, a complete patrol watch or physical departure and immediate player override.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-152" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-152" aria-pressed="false">✕</button></li>
+<li data-id="qa-153"><span><strong>QA-153 · Procedural ports.</strong> Use the port test settings above. Check the port sits on the shore with two coastal guns, a frigate and a destroyer. Confirm the pier approaches are clear.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-153" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-153" aria-pressed="false">✕</button></li>
+<li data-id="qa-154"><span><strong>QA-154 · Port defenses.</strong> Approach the harbor with a ship. Verify overlapping gun coverage within 350 m and refusal of service while hostile guns or nearby defenders remain.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-154" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-154" aria-pressed="false">✕</button></li>
+<li data-id="qa-155"><span><strong>QA-155 · Dry dock repair.</strong> Secure the repair port. Right-click its marked entrance with one badly damaged ship selected. Check alignment, entry, gate closure and order lock. From 1% hull expect 100% after 210 simulation seconds of active work even with no field allowance.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-155" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-155" aria-pressed="false">✕</button></li>
+<li data-id="qa-156"><span><strong>QA-156 · Dry dock departure.</strong> Obstruct the exit during repair. Verify the ship waits, backs out after clearance, then accepts normal orders. Send in a second ship.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-156" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-156" aria-pressed="false">✕</button></li>
+<li data-id="qa-157"><span><strong>QA-157 · Alongside service.</strong> Secure CrossQuay. Right-click the marked outer berth. Check parallel mooring, movement lock and physical departure. With 70% hull and 15% field allowance left expect 85% hull. A passing ship should receive nothing.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-157" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-157" aria-pressed="false">✕</button></li>
+<li data-id="qa-158"><span><strong>QA-158 · Fuel and ammunition.</strong> At each berth send a full-hull ship low on fuel and ammunition. Verify fuel, shells, torpedoes, depth charges and mines refill where fitted. Repeat with exhausted field allowance. Confirm no repair budget is spent on supplies.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-158" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-158" aria-pressed="false">✕</button></li>
+<li data-id="qa-159"><span><strong>QA-159 · Dock interruption and save.</strong> Cancel an approach before lock. Rebook, save during repairs and reload. Confirm exactly one reservation, correct remaining work and release after service. Hostile defenses should pause work.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-159" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-159" aria-pressed="false">✕</button></li>
+<li data-id="qa-160"><span><strong>QA-160 · Host docking.</strong> With a connected guest, dock a host ship. Check the gate and hull state on both machines, refusal of move and hold during lock, and normal commands after release.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-160" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-160" aria-pressed="false">✕</button></li>
+<li data-id="qa-161"><span><strong>QA-161 · Guest docking.</strong> Hand off a damaged ship. Have the guest order service at each berth. Compare the marker, estimate, repair and stocks on both machines. Confirm the host prevents double booking.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-161" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-161" aria-pressed="false">✕</button></li>
+<li data-id="qa-162"><span><strong>QA-162 · Gate synchronization.</strong> Rejoin while the dry dock gate moves. Check gate direction and position, the occupied berth and reverse departure agree through release.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-162" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-162" aria-pressed="false">✕</button></li>
+<li data-id="qa-163"><span><strong>QA-163 · Independent patrols.</strong> On Coral Sea seed 112, watch adjacent bot groups after losses. Confirm they keep separate assignments and can turn independently.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-163" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-163" aria-pressed="false">✕</button></li>
+<li data-id="qa-164"><span><strong>QA-164 · Fleet congestion.</strong> On seed 111, watch converging groups near the peninsula. Note sustained pileups, hull overlap or ships circling without progress.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-164" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-164" aria-pressed="false">✕</button></li>
+<li data-id="qa-165"><span><strong>QA-165 · Shore departure.</strong> Restore Dawn Reef. Move a single ship, then a group away from shore. Replace a move mid-turn and verify physical arrival at the new destination.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-165" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-165" aria-pressed="false">✕</button></li>
+<li data-id="qa-166"><span><strong>QA-166 · Super battleship range.</strong> Test Japanese and US super battleships against a visible target just inside and outside 320 m. Verify main battery range on both sides.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-166" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-166" aria-pressed="false">✕</button></li>
+<li data-id="qa-167"><span><strong>QA-167 · Fleet builder.</strong> Add several loaded landing craft. Scroll to the final ship and back. Check text size, cargo controls, totals and Deploy at two resolutions.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-167" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-167" aria-pressed="false">✕</button></li>
+<li data-id="qa-168"><span><strong>QA-168 · Bunker fit.</strong> Inspect a staffed bunker up close. Check helmets clear the roof and weapons line up with openings. Verify capture, destruction and repair.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-168" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-168" aria-pressed="false">✕</button></li>
+<li data-id="qa-169"><span><strong>QA-169 · Follow recovery.</strong> Load a copy of wearestuck if available or assign two destroyers to Follow. Redirect only the leader. Both ships should move to distinct aft stations without a new order.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-169" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-169" aria-pressed="false">✕</button></li>
+<li data-id="qa-170"><span><strong>QA-170 · Guard allocation.</strong> Assign one guard, then another separately. Check the first takes the forward centre and the second a free station. Repeat as a pair and check both flanks.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-170" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-170" aria-pressed="false">✕</button></li>
+<li data-id="qa-171"><span><strong>QA-171 · Elastic turns.</strong> Move a formed 3 by 3 group around a headland with two guards and two followers. Repeat two wide and four deep. Check contraction and reassembly in open water.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-171" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-171" aria-pressed="false">✕</button></li>
+<li data-id="qa-172"><span><strong>QA-172 · Stop and reverse.</strong> Stop, restart and reverse the leader. Watch for near-contact, lost coverage and stalled escorts. Record how long it takes to regain stations.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-172" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-172" aria-pressed="false">✕</button></li>
+<li data-id="qa-173"><span><strong>QA-173 · Escort override and restore.</strong> Move or hold one escort manually. Check the others keep tracking. Save during a turn, reload and check target identity, movement and response to leader loss.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-173" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-173" aria-pressed="false">✕</button></li>
+<li data-id="qa-174"><span><strong>QA-174 · Co-op escort orders.</strong> On matching Steam builds have the guest assign their escorts, then reconnect during a turn. Compare movement, replacement orders and actual arrivals on both screens.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-174" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-174" aria-pressed="false">✕</button></li>
+<li data-id="qa-175"><span><strong>QA-175 · Propellers on the host.</strong> Launch a Wildcat and a Zero in separate battles. Look for rotating sweeps and painted tips against water and sky. Check both shafts on a twin. Pause and resume, then recover or lose a plane and check for stray discs.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-175" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-175" aria-pressed="false">✕</button></li>
+<li data-id="qa-176"><span><strong>QA-176 · Propellers on the guest.</strong> From a second Steam account watch the same launches and a twin-engine flight. Check the blades align with both hubs, freeze on pause, resume and disappear with the aircraft. Rejoin during flight and check for doubled blades.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-176" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-176" aria-pressed="false">✕</button></li>
+<li data-id="qa-177"><span><strong>QA-177 · Scenario setup.</strong> Open a generated scenario. Check the former Edit Fleet button and random encounter checkbox are absent. Generate terrain and continue through Fleet Builder to deployment.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-177" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-177" aria-pressed="false">✕</button></li>
+<li data-id="qa-178"><span><strong>QA-178 · Generated objectives.</strong> Open Custom. Check fleet, submarine, coastal and airfield choices remain available without convoy objectives. Generate a battle and check the objective list and later arrivals for unwanted convoy tasks or rewards.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-178" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-178" aria-pressed="false">✕</button></li>
+<li data-id="qa-179"><span><strong>QA-179 · Full co-op host setup.</strong> Enable co-op in a generated battle, deploy and share the join code from Command View. Check the simplified setup and that the host can assign forces.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-179" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-179" aria-pressed="false">✕</button></li>
+<li data-id="qa-180"><span><strong>QA-180 · Full co-op guest setup.</strong> On another Steam account join by code. Verify the same objectives and assigned units, then reconnect and check the assignments after the host restores control.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-180" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-180" aria-pressed="false">✕</button></li>
+<li data-id="qa-181"><span><strong>QA-181 · U.S. deck launch.</strong> Turn a U.S. carrier while launching recon, CAP and strike aircraft. Watch each elevator and the second and later launches for clipping. Each plane should run straight and climb before banking.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-181" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-181" aria-pressed="false">✕</button></li>
+<li data-id="qa-182"><span><strong>QA-182 · Japanese deck launch.</strong> Repeat a multi-plane recon, CAP and strike launch on a turning Japanese carrier. Check elevator timing, deck clearance, straight takeoff and climb before banking.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-182" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-182" aria-pressed="false">✕</button></li>
+<li data-id="qa-183"><span><strong>QA-183 · Regular coastal battery.</strong> Disable and capture a shore battery. Crew, repair, resupply and fire. Check the ammo source loses only the delivered amount and a second disable stops fire. Exclude offshore forts.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-183" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-183" aria-pressed="false">✕</button></li>
+<li data-id="qa-184"><span><strong>QA-184 · Heavy coastal battery.</strong> Repeat capture, crewing, repair, rearm and firing on a disabled heavy shore gun. Disable it again and check it stays fixed and silent until restored.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-184" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-184" aria-pressed="false">✕</button></li>
+<li data-id="qa-185"><span><strong>QA-185 · Land AA recovery.</strong> Capture and staff disabled land AA. Repair it, check the empty gun requests supply and rearm it. Friendly aircraft must take no damage. Verify hostile engagement spends ammunition and a second disable stops firing.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-185" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-185" aria-pressed="false">✕</button></li>
+<li data-id="qa-186"><span><strong>QA-186 · Guest coastal battery orders.</strong> Have the host assign captured regular and heavy guns. On the guest restaff, repair, rearm and fire each. Compare ownership, crew, supply debits, shots and damage with the host after each order.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-186" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-186" aria-pressed="false">✕</button></li>
+<li data-id="qa-187"><span><strong>QA-187 · Guest land AA orders.</strong> Take control of a captured AA site as guest. Crew, repair and rearm it. Check both screens agree on ammunition and hostile aircraft damage, then disable and restaff it.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-187" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-187" aria-pressed="false">✕</button></li>
+<li data-id="qa-188"><span><strong>QA-188 · Battery checkpoint.</strong> Save with a disabled battery and a repaired one with partial ammo. Quit and reload. Check regular, heavy and AA sites retain identity, crew, condition and rounds. Ensure disabled guns stay silent and recovered guns can fire.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-188" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-188" aria-pressed="false">✕</button></li>
+<li data-id="qa-189"><span><strong>QA-189 · Battery rejoin.</strong> Reconnect after capture and rearm. Compare the guest and host sites, crew and ammo. Check there is no extra gun, crew grant, repeated supply transfer or replayed shot.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-189" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-189" aria-pressed="false">✕</button></li>
+<li data-id="qa-190"><span><strong>QA-190 · Night flares.</strong> Compare night flares against 27565355 at matching exposure and zoom. Look for roughly 80% of the earlier brightness and confirm the same targets near the detection boundary remain visible.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-190" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-190" aria-pressed="false">✕</button></li>
+<li data-id="qa-191"><span><strong>QA-191 · Ship smoke.</strong> Compare damaged and burning ships at matching zoom against 27565355. Look for roughly 1.5 times the previous smoke emission. Check smoke clears after extinguishing and sinking.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-191" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-191" aria-pressed="false">✕</button></li>
+<li data-id="qa-192"><span><strong>QA-192 · Sinking effects on host.</strong> Watch a ship sink at tactical zoom and listen from about 620 m and 2 km. Check larger bursts alternate with quieter pops and each sound plays once.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-192" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-192" aria-pressed="false">✕</button></li>
+<li data-id="qa-193"><span><strong>QA-193 · Sinking effects on guest.</strong> On another authenticated Steam account repeat the 620 m and 2 km observations. Compare burst timing and quieter pops with the host and listen for missing or doubled reports.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-193" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-193" aria-pressed="false">✕</button></li>
+<li data-id="qa-194"><span><strong>QA-194 · Selection outlines on host.</strong> Select friendly ships, land units and aircraft, then inspect visible enemies. Check blue friendly and red enemy outlines. Change camera and deselect. Ensure terrain and lost sight hide the outline.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-194" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-194" aria-pressed="false">✕</button></li>
+<li data-id="qa-195"><span><strong>QA-195 · Selection outlines on guest.</strong> Select assigned units and inspect visible enemy ships, aircraft and ground units. Switch views and lose contact. Check correct team colors and no stale or through-terrain silhouettes.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-195" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-195" aria-pressed="false">✕</button></li>
+<li data-id="qa-196"><span><strong>QA-196 · U.S. reinforcement pricing.</strong> Filter the U.S. dropdown and check ascending prices. Compare a bare hull and a loaded transport with the quoted totals and actual debit, including cargo once.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-196" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-196" aria-pressed="false">✕</button></li>
+<li data-id="qa-197"><span><strong>QA-197 · Japanese reinforcement pricing.</strong> Repeat with Japanese filters. Check ascending prices and match the dropdown, cargo costs, final quote and amount spent.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-197" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-197" aria-pressed="false">✕</button></li>
+<li data-id="qa-198"><span><strong>QA-198 · Field MG range.</strong> Deploy a field MG and compare its 72 m preview with hits just inside and outside the arc and distance. Pack, move and redeploy it. Check range and facing again.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-198" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-198" aria-pressed="false">✕</button></li>
+<li data-id="qa-199"><span><strong>QA-199 · Panel chevrons.</strong> At 720p and a larger UI scale toggle Radio Log, Objectives, Reinforcements and Selected Group. Check filled arrows indicate state and clicks at their edges toggle only the intended panel.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-199" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-199" aria-pressed="false">✕</button></li>
+<li data-id="qa-200"><span><strong>QA-200 · Full squad embarkation.</strong> Regroup 16 healthy infantry. Board a boat with one free infantry slot. Check all 16 physically board in one slot and disembark together with no change to boat crew.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-200" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-200" aria-pressed="false">✕</button></li>
+<li data-id="qa-201"><span><strong>QA-201 · Wounded passengers.</strong> Board a squad with 12 healthy and four wounded, then try 10 healthy and five wounded. Save aboard and reload. Check each count and squad identity on landing and retain the wounded recovery path.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-201" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-201" aria-pressed="false">✕</button></li>
+<li data-id="qa-202"><span><strong>QA-202 · Boat slot recovery.</strong> Return a loaded boat to its parent, save, reload and relaunch twice. Verify the same boat, passengers, ammunition and crew survive. Empty the slot and reuse it without phantom occupancy or duplication.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-202" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-202" aria-pressed="false">✕</button></li>
+<li data-id="qa-203"><span><strong>QA-203 · Guest infantry transport.</strong> As guest embark a regrouped squad including wounded. Recover the boat and reconnect. Compare occupied slots and healthy and wounded totals with the host before and after unloading.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-203" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-203" aria-pressed="false">✕</button></li>
+<li data-id="qa-204"><span><strong>QA-204 · Single-unit range labels.</strong> Select one friendly ship, ground weapon and aircraft in turn. Check applicable sight and weapon circles show readable names and metre values. Zoom and switch selection. Group selection and deselection should clear single-unit captions.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-204" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-204" aria-pressed="false">✕</button></li>
+<li data-id="qa-205"><span><strong>QA-205 · Guest range labels.</strong> As guest select one assigned ship or gun. Compare its labelled distances with the host. Switch units and clear selection, checking no stale labels or hidden enemy ranges appear.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-205" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-205" aria-pressed="false">✕</button></li>
+<li data-id="qa-206"><span><strong>QA-206 · Prologue harbor.</strong> Inspect replacement cranes, pier ends, warehouses, workshops and 13 twin lamp posts. Check both submarines and the shore approach. Walk infantry to the optional radio tower and check discovery and capture.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-206" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-206" aria-pressed="false">✕</button></li>
+<li data-id="qa-207"><span><strong>QA-207 · Port lighting.</strong> Compare host and guest through dusk, midnight and dawn on Comb, CrossQuay and Repair. Rejoin at night. Check illuminated glass, light pools and repair gate operation.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-207" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-207" aria-pressed="false">✕</button></li>
+<li data-id="qa-208"><span><strong>QA-208 · Fighter launch clearance.</strong> Launch carrier CAP and fighter sweeps toward a nearby threat. Watch the straight departure through climb. Check the flight can respond when the final fighter clears, without an extra assembly orbit or missing planes. Check recovery and wing inventory.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-208" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-208" aria-pressed="false">✕</button></li>
+<li data-id="qa-209"><span><strong>QA-209 · Sunken tank cargo.</strong> Sink a loaded tank craft, save and reload. Reveal the wreck. Both tanks must stay absent at the surface, losses counted once and a separate shore wreck still visible.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-209" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-209" aria-pressed="false">✕</button></li>
+<li data-id="qa-210"><span><strong>QA-210 · Default lateral clearance.</strong> Check the 3 m setting on parallel courses and close turns, group and individual departures from Dawn Reef and mid-turn replacement. Verify physical arrivals, no persistent blockage and unchanged player priority.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-210" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-210" aria-pressed="false">✕</button></li>
+<li data-id="qa-211"><span><strong>QA-211 · Development movement forecast.</strong> On a Full host toggle Selected and Visible, inspect vectors on moving ships and labels near panels. Check Side Gap starts and resets at 3.00 m and reaches 0.75 m in quarter-metre steps. Check guests cannot change tuning.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-211" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-211" aria-pressed="false">✕</button></li>
+<li data-id="qa-212"><span><strong>QA-212 · Progressive launch.</strong> Launch twelve CAP against an incoming raid. Confirm straight deck departures, combat while planes remain queued, reserve counts and recall on host and guest.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-212" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-212" aria-pressed="false">✕</button></li>
+<li data-id="qa-213"><span><strong>QA-213 · Team colours.</strong> Select owned, allied and enemy units. Verify light blue, green and Japanese red outlines, then deselect.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-213" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-213" aria-pressed="false">✕</button></li>
+<li data-id="qa-214"><span><strong>QA-214 · Landing recovery.</strong> Unload a mixed wave at a constrained beach. Confirm alternate sites, troops moving inland, cargo conservation and craft departure. Try a manual redirect.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-214" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-214" aria-pressed="false">✕</button></li>
+<li data-id="qa-215"><span><strong>QA-215 · Parallel landings.</strong> At a wide beach watch two or more craft unload abreast with no collision or stranded cargo.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-215" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-215" aria-pressed="false">✕</button></li>
+<li data-id="qa-216"><span><strong>QA-216 · Ship smoke controls.</strong> Use Smoke on destroyer, frigate and cruiser. Emit for 15 s while moving, linger 45 s and recover after 60 s. Other ships have no action.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-216" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-216" aria-pressed="false">✕</button></li>
+<li data-id="qa-217"><span><strong>QA-217 · Aircraft smoke.</strong> Use dive and torpedo bombers separately. Check Aviation rows, route preview, cancel, valid and invalid lengths and launch confirmation.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-217" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-217" aria-pressed="false">✕</button></li>
+<li data-id="qa-218"><span><strong>QA-218 · Smoke visibility.</strong> Check obscuration in both directions, alternate sightlines and expiration. Verify the same visibility after save and reconnect.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-218" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-218" aria-pressed="false">✕</button></li>
+<li data-id="qa-219"><span><strong>QA-219 · Dense 01.</strong> Check white smoke in close and tactical views, paused first use and overlapping turns. Compare 1, 4 and 8 mixed screens and check cleanup.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-219" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-219" aria-pressed="false">✕</button></li>
+<li data-id="qa-220"><span><strong>QA-220 · Scenario setup.</strong> Switch from islands to Open Ocean and back. Shore and airfield rows hide, then restore. Check held selections and generated objectives.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-220" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-220" aria-pressed="false">✕</button></li>
+<li data-id="qa-221"><span><strong>QA-221 · Sinking pause.</strong> In Interface enable solo pause on ship loss. Observe one pause per witnessed loss. Check hidden losses, resume, settings persistence and co-op exclusion.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-221" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-221" aria-pressed="false">✕</button></li>
+<li data-id="qa-222"><span><strong>QA-222 · Island patrols.</strong> Look for returning infantry and tank patrols on large islands. Check narrow routes exclude tanks, small islands stay clear and contacts interrupt patrols.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-222" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-222" aria-pressed="false">✕</button></li>
+<li data-id="qa-223"><span><strong>QA-223 · Shoreline remains.</strong> Inspect rare airframe, ship and whale remains across seeds. Check grounding and clear roads, approaches and objectives.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-223" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-223" aria-pressed="false">✕</button></li>
+<li data-id="qa-224"><span><strong>QA-224 · Unit audio.</strong> Listen on host and guest for grenade throw and blast, aircraft and submarine torpedoes, bombs, rockets and ASW. Check truck engines, rifle fire and hidden sources.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-224" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-224" aria-pressed="false">✕</button></li>
+<li data-id="qa-225"><span><strong>QA-225 · Quay service zone.</strong> Right-click within the CrossQuay rectangle. Check reservation, hull fit, repair budget, ammunition, fuel and release. Confirm no passive service on near misses.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-225" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-225" aria-pressed="false">✕</button></li>
+<li data-id="qa-226"><span><strong>QA-226 · Career portraits.</strong> Cycle all sixteen portraits for each country. Save and reopen a profile, then check an archived commander.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-226" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-226" aria-pressed="false">✕</button></li>
+<li data-id="qa-227"><span><strong>QA-227 · Senior ranks.</strong> Review the progression and XP thresholds through Fleet Admiral, twelve berths and six slots. Equip and remove senior cards. Confirm tactical caps and deployment locks.</span>
+<button type="button" data-result="✓" aria-label="Pass QA-227" aria-pressed="false">✓</button>
+<button type="button" data-result="✕" aria-label="Fail QA-227" aria-pressed="false">✕</button></li>
+</ul>
+<label for="notes">Notes for QA</label>
+<textarea id="notes" rows="4" placeholder="Include the seed, role and reproduction steps."></textarea>
+<p>Submissions are public on GitHub. Edit your existing result issue when retesting this build.</p>
+<button id="submit" type="button">Submit to GitHub</button>
+<button id="copy" type="button">Copy results</button>
+<p id="status" role="status"></p>
+<textarea id="results" hidden readonly rows="12" aria-label="Results to copy"></textarea>
+<script>document.querySelector('[data-id=qa-116]').id="laptop"</script>
+<script src="../checklist.js" defer></script>
+</html>
